@@ -1,0 +1,216 @@
+/* ============================================================
+   Booking Flow Styles
+   ============================================================ */
+
+.booking-flow {
+  background: var(--bg-secondary);
+}
+
+.bg-dark {
+  background: var(--bg-inverse);
+  color: white;
+}
+
+.centered {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Progress Bar ───────────────────────────────────── */
+.booking-progress {
+  padding: var(--space-4);
+  background: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-6);
+  box-shadow: var(--shadow-sm);
+}
+
+.progress-track {
+  height: 4px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-3);
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: var(--radius-full);
+  transition: width var(--duration-normal) var(--ease-out-expo);
+}
+
+.progress-fill.step-1 { width: 50%; }
+.progress-fill.step-2 { width: 100%; }
+
+.progress-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-caption);
+  font-weight: 600;
+  color: var(--text-tertiary);
+}
+
+.progress-labels span {
+  transition: color var(--duration-fast) ease;
+}
+
+.progress-labels span.active {
+  color: var(--color-primary);
+}
+
+/* ── Summary & Traveler ─────────────────────────────── */
+.summary-card {
+  padding: var(--space-5);
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-subhead);
+  color: var(--text-primary);
+}
+
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-title-3);
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.traveler-card {
+  padding: var(--space-4);
+}
+
+.traveler-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.traveler-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.traveler-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.traveler-info h4 {
+  font-size: var(--font-callout);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* ── Payment ────────────────────────────────────────── */
+.payment-card {
+  padding: var(--space-4);
+  border: 2px solid transparent;
+  transition: all var(--duration-fast) ease;
+}
+
+.payment-card.selected {
+  border-color: var(--color-primary);
+  background: var(--color-primary-subtle);
+}
+
+.payment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.payment-method-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.card-icon {
+  width: 40px;
+  height: 28px;
+  border-radius: 4px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 800;
+  color: black;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.card-icon.apple-pay { background: black; color: white; font-size: 14px; }
+.card-icon.visa { color: #1a1f71; font-style: italic; }
+
+.payment-method-info h4 {
+  font-size: var(--font-subhead);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.add-card-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: var(--font-subhead);
+  padding: var(--space-3) 0;
+  background: none;
+}
+
+/* ── Processing ─────────────────────────────────────── */
+.processing-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.processing-ring {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.1);
+  transition: all var(--duration-normal) var(--ease-spring);
+}
+
+.processing-ring.success {
+  background: var(--color-success);
+  transform: scale(1.2);
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(255,255,255,0.2);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.processing-text {
+  font-size: var(--font-title-2);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.processing-subtext {
+  font-size: var(--font-subhead);
+  color: rgba(255,255,255,0.7);
+}

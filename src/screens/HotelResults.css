@@ -1,0 +1,146 @@
+/* ============================================================
+   Hotel Results Screen Styles
+   ============================================================ */
+
+.hotel-results {
+  background: var(--bg-secondary);
+}
+
+.hotel-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.hotel-result-card {
+  overflow: hidden;
+}
+
+.hotel-card-img-wrap {
+  position: relative;
+  height: 200px;
+}
+
+.hotel-card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-slow) ease;
+}
+
+.hotel-result-card:hover .hotel-card-img-wrap img {
+  transform: scale(1.05);
+}
+
+.heart-btn {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.3);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  transition: all var(--duration-fast) ease;
+  z-index: 2;
+}
+
+.heart-btn:hover {
+  background: rgba(0,0,0,0.5);
+  transform: scale(1.1);
+}
+
+.hotel-rating-badge {
+  position: absolute;
+  bottom: var(--space-3);
+  left: var(--space-3);
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(8px);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: white;
+  font-size: var(--font-caption);
+  font-weight: 700;
+  z-index: 2;
+}
+
+.hotel-rating-badge .reviews {
+  font-weight: 500;
+  color: rgba(255,255,255,0.7);
+  margin-left: 2px;
+}
+
+.hotel-card-body {
+  padding: var(--space-4);
+}
+
+.hotel-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2px;
+}
+
+.hotel-card-header h3 {
+  font-size: var(--font-callout);
+  font-weight: 700;
+  color: var(--text-primary);
+  flex: 1;
+  padding-right: var(--space-2);
+}
+
+.hotel-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.price-val {
+  font-size: var(--font-title-3);
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.price-period {
+  font-size: var(--font-tiny);
+  color: var(--text-tertiary);
+  font-weight: 500;
+}
+
+.hotel-location {
+  font-size: var(--font-caption);
+  color: var(--text-secondary);
+}
+
+.hotel-amenities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.amenity-tag {
+  font-size: var(--font-tiny);
+  font-weight: 600;
+  padding: 3px 8px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-secondary);
+}
+
+.hotel-total-price {
+  font-size: var(--font-caption);
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-align: right;
+  border-top: 1px solid var(--border-secondary);
+  padding-top: var(--space-3);
+}
