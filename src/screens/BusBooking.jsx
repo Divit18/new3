@@ -29,52 +29,60 @@ export default function BusBooking() {
       </div>
       
       <main className="page-content transport-search-content">
-        <Card className="transport-search-card stagger-1 animate-fade-in-up">
-          <div className="route-inputs">
-            <div className="input-group">
-              <label>From</label>
-              <div className="transport-station">New York</div>
+        {/* Search Form */}
+        <div className="enterprise-search-form mt-4">
+          <div className="enterprise-search-grid">
+            <div className="enterprise-input-group" style={{ position: 'relative' }}>
+              <div className="enterprise-input" tabIndex={0}>
+                <label>From</label>
+                <div className="airport-display">
+                  <div className="airport-code" style={{ fontSize: '24px' }}>New York</div>
+                </div>
+              </div>
+              
+              <button className="enterprise-swap-btn">
+                <Icon name="swap" size={16} color="var(--color-primary)" />
+              </button>
+              
+              <div className="enterprise-input" tabIndex={0}>
+                <label>To</label>
+                <div className="airport-display">
+                  <div className="airport-code" style={{ fontSize: '24px' }}>Boston</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="enterprise-input-group">
+              <div className="enterprise-input" tabIndex={0}>
+                <label>Departure Date</label>
+                <div className="date-display">
+                  <Icon name="calendar" size={18} color="var(--color-primary)" />
+                  <span>Today, 2:00 PM</span>
+                </div>
+              </div>
             </div>
             
-            <button className="swap-btn press">
-              <Icon name="swap" size={20} color="var(--color-primary)" />
-            </button>
-            
-            <div className="input-group right-align">
-              <label>To</label>
-              <div className="transport-station">Boston</div>
-            </div>
-          </div>
-
-          <div className="divider" />
-
-          <div className="search-field">
-            <Icon name="calendar" size={20} color="var(--color-primary)" />
-            <div className="field-content">
-              <label>Departure Date</label>
-              <div className="field-value">Today, 2:00 PM</div>
+            <div className="enterprise-input-group">
+              <div className="enterprise-input" tabIndex={0}>
+                <label>Passengers</label>
+                <div className="date-display">
+                  <Icon name="users" size={18} color="var(--color-primary)" />
+                  <span>1 Adult</span>
+                </div>
+              </div>
             </div>
           </div>
           
-          <div className="divider" />
-
-          <div className="search-field">
-            <Icon name="users" size={20} color="var(--color-primary)" />
-            <div className="field-content">
-              <label>Passengers</label>
-              <div className="field-value">1 Adult</div>
-            </div>
-          </div>
-          
-          <div className="mt-6">
-            <Button fullWidth size="lg" loading={searching} onClick={handleSearch}>
-              Search Buses
-            </Button>
-          </div>
-        </Card>
+          <button 
+            className="enterprise-btn-primary mt-6"
+            onClick={handleSearch}
+          >
+            {searching ? 'Searching...' : 'Search Buses'}
+          </button>
+        </div>
 
         {/* Popular Routes */}
-        <section className="section mt-8 stagger-2 animate-fade-in-up">
+        <section className="section mt-8">
           <div className="section-header">
             <h3 className="section-title">Popular Routes</h3>
           </div>
@@ -84,22 +92,23 @@ export default function BusBooking() {
               { from: 'Los Angeles', to: 'Las Vegas', time: '5h 30m', price: '$35' },
               { from: 'Miami', to: 'Orlando', time: '4h 00m', price: '$20' },
             ].map((route, i) => (
-              <Card key={i} className="route-card" interactive>
-                <div className="route-card-main">
-                  <div className="route-card-cities">
-                    <span className="route-city">{route.from}</span>
-                    <Icon name="arrow-right" size={16} color="var(--text-tertiary)" />
-                    <span className="route-city">{route.to}</span>
+              <div key={i} className="enterprise-card" style={{ flexDirection: 'row', padding: '16px', alignItems: 'center' }}>
+                <div className="route-card-main" style={{ flex: 1 }}>
+                  <div className="route-card-cities" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <span className="route-city" style={{ fontWeight: 'bold', fontSize: '16px' }}>{route.from}</span>
+                    <Icon name="arrow-right" size={14} color="var(--text-tertiary)" />
+                    <span className="route-city" style={{ fontWeight: 'bold', fontSize: '16px' }}>{route.to}</span>
                   </div>
-                  <div className="route-card-meta">
+                  <div className="route-card-meta" style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: 'var(--text-secondary)', marginTop: '4px' }}>
                     <Icon name="bus" size={14} color="var(--text-secondary)" />
                     <span>{route.time}</span>
                   </div>
                 </div>
-                <div className="route-card-price">
-                  from <span>{route.price}</span>
+                <div className="route-card-price" style={{ textAlign: 'right' }}>
+                  <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>from</span>
+                  <span style={{ display: 'block', fontWeight: 'bold', fontSize: '18px', color: 'var(--text-primary)' }}>{route.price}</span>
                 </div>
-              </Card>
+              </div>
             ))}
           </div>
         </section>

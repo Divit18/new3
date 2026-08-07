@@ -36,86 +36,61 @@ export default function HomeScreen() {
 
   return (
     <div className="home page">
-      {/* Header */}
-      <header className="home-header">
-        <div className="home-header-content">
-          <div className="home-greeting-row">
-            <div>
-              <p className="home-greeting-label">{getGreeting()}</p>
-              <MaskedHeading
-                text="Explore the World"
-                mediaType="image"
-                src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&q=80&w=2070"
-                className="home-greeting-name"
-                fillScale={1.25}
-                parallax={20}
-                reveal="rise"
-                trigger="view"
-                textScale={0.15}
-                align="left"
-              />
-            </div>
-            <div className="home-header-actions">
-              <button className="icon-btn" onClick={toggleTheme} aria-label="Toggle theme">
-                <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={22} />
-              </button>
-              <button className="icon-btn has-badge" aria-label="Notifications">
-                <Icon name="bell" size={22} />
-                <span className="badge-dot" />
-              </button>
-            </div>
-          </div>
+      {/* Enterprise Hero Section */}
+      <section className="enterprise-hero">
+        <div className="hero-background">
+          <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&q=80&w=2070" alt="Hero background" />
+          <div className="hero-overlay"></div>
         </div>
-      </header>
+        
+        <div className="hero-content">
+          <h1 className="hero-title">Find your next stay</h1>
+          <p className="hero-subtitle">Search low prices on hotels, homes and much more...</p>
+        </div>
 
-      <main className="home-main">
-        {/* Floating Search Bar */}
-        <section className="section search-section">
-          <div className={`home-search ${searchFocused ? 'focused' : ''}`}>
-            <Icon name="search" size={20} color="var(--text-tertiary)" />
-            <input
-              type="text"
-              placeholder="Where to?"
-              value={searchQuery}
-              onChange={e => setSearchQuery(e.target.value)}
-              onFocus={() => setSearchFocused(true)}
-              onBlur={() => setSearchFocused(false)}
-              id="home-search-input"
-            />
-            {searchQuery && (
-              <button className="search-clear" onClick={() => setSearchQuery('')}>
-                <Icon name="close" size={16} />
-              </button>
-            )}
-            <button className="search-ai-btn">
-              <Icon name="sparkles" size={16} />
+        {/* Massive Booking Engine Widget */}
+        <div className="booking-widget-container">
+          <div className="booking-widget-tabs">
+            <button className="widget-tab active"><Icon name="hotel" size={20} /> Stays</button>
+            <button className="widget-tab" onClick={() => navigate('flightSearch')}><Icon name="flight" size={20} /> Flights</button>
+            <button className="widget-tab" onClick={() => navigate('trainBooking')}><Icon name="train" size={20} /> Trains</button>
+            <button className="widget-tab" onClick={() => navigate('busBooking')}><Icon name="directionsBus" size={20} /> Buses</button>
+            <button className="widget-tab"><Icon name="car" size={20} /> Car Rentals</button>
+          </div>
+          
+          <div className="booking-widget-form">
+            <div className="form-input-group flex-2">
+              <Icon name="search" size={24} color="var(--text-tertiary)" />
+              <input type="text" placeholder="Where are you going?" />
+            </div>
+            
+            <div className="form-divider" />
+            
+            <div className="form-input-group flex-1">
+              <Icon name="calendar" size={24} color="var(--text-tertiary)" />
+              <div className="form-text-display">Check-in — Check-out</div>
+            </div>
+            
+            <div className="form-divider" />
+            
+            <div className="form-input-group flex-1">
+              <Icon name="users" size={24} color="var(--text-tertiary)" />
+              <div className="form-text-display">2 adults • 0 children • 1 room</div>
+            </div>
+            
+            <button className="widget-search-btn" onClick={() => navigate('hotelSearch')}>
+              Search
             </button>
           </div>
-        </section>
-        {/* Quick Categories - Horizontal Scroll */}
-        <section className="section" data-section="categories">
-          <div className="categories-scroll hide-scrollbar">
-            {QUICK_CATEGORIES.map((cat, i) => (
-              <button
-                key={cat.id}
-                className={`category-pill ${isVisible('categories') ? 'animate-in' : ''}`}
-                style={{ animationDelay: `${i * 40}ms` }}
-                onClick={() => {
-                  if (cat.id === 'flights') navigate('flightSearch');
-                  else if (cat.id === 'hotels') navigate('hotelSearch');
-                  else if (cat.id === 'trains') navigate('trainBooking');
-                  else if (cat.id === 'buses') navigate('busBooking');
-                  else if (cat.id === 'packages') navigate('aiPlanner');
-                  else navigate('home');
-                }}
-                id={`category-${cat.id}`}
-              >
-                <Icon name={cat.icon} size={20} color="var(--text-primary)" />
-                <span className="category-pill-label">{cat.label}</span>
-              </button>
-            ))}
+          
+          <div className="booking-widget-footer">
+            <label className="checkbox-label">
+              <input type="checkbox" />
+              <span>I'm traveling for work</span>
+            </label>
           </div>
-        </section>
+        </div>
+      </section>
 
         {/* Upcoming Trip */}
         {UPCOMING_TRIPS.length > 0 && (
@@ -127,7 +102,7 @@ export default function HomeScreen() {
             {UPCOMING_TRIPS.map(trip => (
               <div
                 key={trip.id}
-                className={`upcoming-card card-lift ${isVisible('upcoming') ? 'animate-fade-in-up' : ''}`}
+                className={`upcoming-card`}
                 onClick={() => navigate('tripDashboard')}
               >
                 <img src={trip.image} alt={trip.destination} className="upcoming-card-img" />
@@ -146,37 +121,48 @@ export default function HomeScreen() {
           </section>
         )}
 
-        {/* Trending Destinations */}
+        {/* Trending Destinations (Booking Grid Style) */}
         <section className="section" data-section="trending">
           <div className="section-header">
             <h2 className="section-title">Trending Destinations</h2>
-            <button className="section-action">See all</button>
+            <p className="section-subtitle">Most popular choices for travelers from your country</p>
           </div>
-          <div className="trending-accordion-wrapper" style={{ height: '65vh', width: '100%', margin: '0 auto', maxWidth: '100vw' }}>
-            <AccordionGallery
-              items={TRENDING_DESTINATIONS.map(dest => ({
-                image: dest.image,
-                label: dest.city,
-              }))}
-              defaultIndex={2}
-              expandRatio={0.52}
-              trigger="hover"
-              height="100%"
-              onItemClick={(item, index) => {
-                setSelectedCity(TRENDING_DESTINATIONS[index]);
-                navigate('cityDetails');
-              }}
-            />
+          <div className="enterprise-grid">
+            {TRENDING_DESTINATIONS.slice(0, 4).map((dest, i) => (
+              <div 
+                key={i} 
+                className={`enterprise-card`}
+                onClick={() => {
+                  setSelectedCity(dest);
+                  navigate('cityDetails');
+                }}
+              >
+                <div className="enterprise-card-img">
+                  <img src={dest.image} alt={dest.city} />
+                  <div className="enterprise-badge">Genius</div>
+                </div>
+                <div className="enterprise-card-body">
+                  <div className="enterprise-card-title">
+                    <h3>{dest.city}</h3>
+                    <img src={`https://flagcdn.com/24x18/${dest.countryCode || 'us'}.png`} alt="flag" className="country-flag" />
+                  </div>
+                  <div className="enterprise-reviews">
+                    <span className="review-score">{(9.0 + (i * 0.2)).toFixed(1)}</span>
+                    <span className="review-text">{['Superb', 'Fabulous', 'Exceptional', 'Wonderful'][i % 4]}</span>
+                    <span className="review-count">({1240 + i * 320} reviews)</span>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </section>
-
         {/* Price Alerts */}
         <section className="section" data-section="alerts">
           <div className="section-header">
             <h2 className="section-title">Price Alerts</h2>
             <button className="section-action">Manage</button>
           </div>
-          <div className={`alerts-list ${isVisible('alerts') ? 'animate-fade-in-up' : ''}`}>
+          <div className={`alerts-list`}>
             {PRICE_ALERTS.map((alert, i) => (
               <div key={i} className="alert-card">
                 <div className="alert-route">
@@ -193,26 +179,36 @@ export default function HomeScreen() {
           </div>
         </section>
 
-        {/* Weekend Escapes */}
+        {/* Weekend Escapes (Deals) */}
         <section className="section" data-section="weekends">
           <div className="section-header">
-            <h2 className="section-title">Weekend Escapes</h2>
-            <button className="section-action">Explore</button>
+            <h2 className="section-title">Weekend Deals</h2>
+            <p className="section-subtitle">Save 15% or more when you book and stay before Oct 1</p>
           </div>
-          <div className="weekend-grid">
+          <div className="enterprise-grid">
             {WEEKEND_ESCAPES.map((escape, i) => (
               <div
                 key={escape.id}
-                className={`weekend-card card-lift ${isVisible('weekends') ? 'animate-in' : ''}`}
-                style={{ animationDelay: `${i * 80}ms` }}
+                className={`enterprise-card`}
               >
-                <img src={escape.image} alt={escape.city} loading="lazy" />
-                <div className="weekend-card-overlay">
-                  <span className="weekend-tag">{escape.tag}</span>
-                  <div className="weekend-card-info">
-                    <h4>{escape.city}</h4>
-                    <p>{escape.days} • {escape.price}</p>
+                <div className="enterprise-card-img">
+                  <img src={escape.image} alt={escape.city} loading="lazy" />
+                  <div className="enterprise-badge urgency">Limited Supply</div>
+                </div>
+                <div className="enterprise-card-body">
+                  <h3>{escape.city}</h3>
+                  <div className="enterprise-reviews">
+                    <span className="review-score">{(8.8 + (i * 0.3)).toFixed(1)}</span>
+                    <span className="review-text">Fabulous</span>
                   </div>
+                  
+                  <div className="enterprise-pricing">
+                    <span className="price-strikethrough">₹{(parseInt(escape.price.replace(/\D/g,'')) * 1.25).toLocaleString('en-IN')}</span>
+                    <span className="price-final">{escape.price}</span>
+                    <span className="price-info">Includes taxes and fees</span>
+                  </div>
+                  
+                  <button className="enterprise-book-btn">See availability</button>
                 </div>
               </div>
             ))}
@@ -221,7 +217,7 @@ export default function HomeScreen() {
 
         {/* AI Travel Planner CTA */}
         <section className="section" data-section="ai-cta">
-          <div className={`ai-cta-card ${isVisible('ai-cta') ? 'animate-scale-in' : ''}`} onClick={() => navigate('aiPlanner')}>
+          <div className={`ai-cta-card`} onClick={() => navigate('aiPlanner')}>
             <div className="ai-cta-content">
               <div className="ai-cta-icon">
                 <Icon name="sparkles" size={28} color="#fff" />
@@ -240,7 +236,6 @@ export default function HomeScreen() {
               <p>Tell us your dream trip and our AI will plan everything — flights, hotels, activities & more.</p>
               <button className="ai-cta-btn">Plan My Trip →</button>
             </div>
-            <div className="ai-cta-glow" />
           </div>
         </section>
 
@@ -251,7 +246,7 @@ export default function HomeScreen() {
           </div>
           <div className="airlines-scroll hide-scrollbar">
             {POPULAR_AIRLINES.map((airline, i) => (
-              <div key={airline.code} className={`airline-chip ${isVisible('airlines') ? 'animate-in' : ''}`} style={{ animationDelay: `${i * 50}ms` }}>
+              <div key={airline.code} className={`airline-chip`}>
                 <span className="airline-logo">{airline.logo}</span>
                 <span className="airline-name">{airline.name}</span>
               </div>
@@ -261,7 +256,7 @@ export default function HomeScreen() {
 
         {/* Travel Wallet */}
         <section className="section" data-section="wallet">
-          <div className={`wallet-card ${isVisible('wallet') ? 'animate-fade-in-up' : ''}`}>
+          <div className={`wallet-card`}>
             <div className="wallet-header">
               <Icon name="wallet" size={22} color="var(--color-primary)" />
               <span>Travel Wallet</span>
@@ -284,7 +279,6 @@ export default function HomeScreen() {
             </div>
           </div>
         </section>
-      </main>
     </div>
   );
 }

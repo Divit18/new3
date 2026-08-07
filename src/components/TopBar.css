@@ -1,23 +1,22 @@
 .top-bar {
   position: sticky;
   top: 0;
-  height: calc(var(--topbar-height) + env(safe-area-inset-top));
+  width: 100%;
+  height: var(--topbar-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: env(safe-area-inset-top) var(--space-4) 0;
+  padding: 0 var(--space-4) env(safe-area-inset-top);
   z-index: var(--z-sticky);
-  background: var(--bg-glass-heavy);
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  background: var(--bg-primary);
   border-bottom: 1px solid var(--border-secondary);
+  box-shadow: var(--shadow-sm);
 }
 
 .top-bar.transparent {
   background: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
   border-bottom: none;
+  box-shadow: none;
 }
 
 .top-bar-btn {

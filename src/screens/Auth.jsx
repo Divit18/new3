@@ -4,6 +4,7 @@ import { Icon } from '../components/Icons';
 import { USER } from '../data/mockData';
 import { signInWithPopup } from 'firebase/auth';
 import { auth, googleProvider } from '../firebase';
+import { useToast } from '../context/ToastContext';
 import './Auth.css';
 
 // SVG icons for social logins that might not be in Icons.jsx
@@ -30,6 +31,7 @@ const AppleIcon = () => (
 
 export default function Auth() {
   const { navigate, setUser } = useApp();
+  const { addToast } = useToast();
   const [isLogin, setIsLogin] = useState(true);
   const [animating, setAnimating] = useState(false);
   
@@ -70,6 +72,7 @@ export default function Auth() {
         navigate('profile');
       } catch (error) {
         console.error("Error signing in with Google:", error);
+        addToast(error.message || "Failed to sign in", 'error');
       }
     } else {
       // Mock login for Github and Apple
@@ -85,7 +88,7 @@ export default function Auth() {
       <div className="auth-left">
         <div className="auth-content">
           <div className="auth-logo">
-            <Icon name="plane" size={32} color="#fff" />
+            <Icon name="plane" size={32} color="#0071c2" />
           </div>
           
           <h1 className="auth-title">{isLogin ? 'Log in' : 'Create an account'}</h1>
@@ -157,7 +160,7 @@ export default function Auth() {
         </div>
         
         <button className="auth-close-btn" onClick={() => navigate('home')} aria-label="Close Auth">
-          <Icon name="close" size={24} color="#fff" />
+          <Icon name="close" size={24} color="#333" />
         </button>
       </div>
     </div>

@@ -31,7 +31,7 @@ export default function Profile() {
       
       <main className="page-content profile-content">
         {!user ? (
-          <div className="guest-state stagger-1 animate-fade-in-up">
+          <div className="guest-state">
             <div className="guest-icon">
               <Icon name="user" size={48} color="var(--text-tertiary)" />
             </div>
@@ -44,7 +44,7 @@ export default function Profile() {
         ) : (
           <>
             {/* User Header */}
-            <div className="profile-header stagger-1 animate-fade-in-up">
+            <div className="profile-header">
               <div className="profile-avatar-wrap">
                 <img src={user.avatar} alt={user.name} className="profile-avatar" />
                 <button className="edit-avatar-btn press">
@@ -60,7 +60,7 @@ export default function Profile() {
         </div>
 
             {/* Stats */}
-            <div className="profile-stats mt-8 stagger-2 animate-fade-in-up">
+            <div className="profile-stats mt-8">
               <Card className="stat-card">
                 <div className="stat-val">{user.loyaltyPoints.toLocaleString()}</div>
                 <div className="stat-label">Points</div>
@@ -76,7 +76,7 @@ export default function Profile() {
         </div>
 
             {/* Saved Travelers */}
-            <section className="section mt-8 stagger-3 animate-fade-in-up">
+            <section className="section mt-8">
               <div className="section-header">
                 <h3 className="section-title">Saved Travelers</h3>
                 <button className="text-btn">Add</button>
@@ -100,7 +100,7 @@ export default function Profile() {
         </section>
 
             {/* Menu Items */}
-            <section className="section mt-8 stagger-4 animate-fade-in-up">
+            <section className="section mt-8">
               <Card className="menu-list-card p-0">
                 <div className="menu-item" onClick={toggleTheme}>
                   <div className="menu-icon">
@@ -125,7 +125,7 @@ export default function Profile() {
             </section>
 
             {/* Log Out */}
-            <div className="logout-container mt-8 mb-4 stagger-5 animate-fade-in-up">
+            <div className="logout-container mt-8 mb-4">
               <button className="logout-btn press" onClick={handleLogout}>Log Out</button>
             </div>
           </>

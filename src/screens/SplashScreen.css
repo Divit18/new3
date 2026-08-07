@@ -90,15 +90,15 @@
 }
 
 .splash-progress-track {
-  height: 3px;
+  height: 4px;
   background: var(--border-primary);
-  border-radius: var(--radius-full);
+  border-radius: 2px;
   overflow: hidden;
 }
 
 .splash-progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #0B57D0, #4285F4);
-  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, #0071c2, #005999);
+  border-radius: 2px;
   transition: width 60ms linear;
 }

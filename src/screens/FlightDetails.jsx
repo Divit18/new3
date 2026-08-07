@@ -20,7 +20,7 @@ export default function FlightDetails() {
       <main className="page-content details-content">
         
         {/* Ticket Card */}
-        <div className="ticket-card animate-scale-in">
+        <div className="enterprise-ticket animate-scale-in">
           <div className="ticket-top">
             <div className="ticket-airline">
               <div className="airline-logo">
@@ -34,12 +34,6 @@ export default function FlightDetails() {
             <div className="ticket-class">Economy</div>
           </div>
           
-          <div className="ticket-divider">
-            <div className="notch left" />
-            <div className="dash-line" />
-            <div className="notch right" />
-          </div>
-
           <div className="ticket-middle">
             <div className="ticket-route">
               <div className="route-point">
@@ -49,7 +43,11 @@ export default function FlightDetails() {
               </div>
               
               <div className="route-path">
-                <Icon name="plane" size={24} color="var(--color-primary)" className="path-icon" />
+                <div className="path-line-container">
+                  <div className="path-line" />
+                  <Icon name="plane" size={20} color="#0071c2" style={{ margin: '0 8px' }} />
+                  <div className="path-line" />
+                </div>
                 <div className="path-duration">{flight.duration}</div>
               </div>
               
@@ -81,46 +79,46 @@ export default function FlightDetails() {
         <section className="section mt-6 stagger-1 animate-fade-in-up">
           <h3 className="section-title">Upgrade your flight</h3>
           <div className="upgrade-options">
-            <Card className="upgrade-card selected" interactive>
+            <div className="upgrade-card selected">
               <div className="upgrade-header">
-                <Icon name="luggage" size={24} color="var(--color-primary)" />
+                <Icon name="luggage" size={24} color="#0071c2" />
                 <div className="radio checked" />
               </div>
               <h4>Standard</h4>
               <p>1x 25kg checked bag, 1x 7kg cabin bag.</p>
               <div className="upgrade-price">Included</div>
-            </Card>
+            </div>
             
-            <Card className="upgrade-card" interactive>
+            <div className="upgrade-card">
               <div className="upgrade-header">
-                <Icon name="seat" size={24} color="var(--icon-primary)" />
+                <Icon name="seat" size={24} color="#666" />
                 <div className="radio" />
               </div>
               <h4>Premium</h4>
               <p>Extra legroom, priority boarding, flexible cancel.</p>
               <div className="upgrade-price">+₹4,500</div>
-            </Card>
+            </div>
           </div>
         </section>
 
         {/* Policies */}
         <section className="section mt-6 stagger-2 animate-fade-in-up">
-          <Card>
+          <div className="policy-card">
             <ul className="policy-list">
               <li>
-                <Icon name="check" size={18} color="var(--color-success)" />
+                <Icon name="check" size={18} color="#008009" />
                 <span>Free cancellation within 24 hours</span>
               </li>
               <li>
-                <Icon name="check" size={18} color="var(--color-success)" />
+                <Icon name="check" size={18} color="#008009" />
                 <span>Standard seat selection included</span>
               </li>
               <li>
-                <Icon name="close" size={18} color="var(--color-danger)" />
+                <Icon name="close" size={18} color="#d93025" />
                 <span>Non-refundable after 24h</span>
               </li>
             </ul>
-          </Card>
+          </div>
         </section>
         
         {/* Bottom Booking Bar */}

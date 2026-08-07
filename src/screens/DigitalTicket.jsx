@@ -48,7 +48,7 @@ export default function DigitalTicket() {
       
       <main className="page-content ticket-content">
         
-        <div className="boarding-pass animate-fade-in-up stagger-1">
+        <div className="boarding-pass">
           {/* Header */}
           <div className="bp-header">
             <div className="bp-airline">
@@ -133,7 +133,7 @@ export default function DigitalTicket() {
         </div>
         
         {/* Apple Wallet Button */}
-        <div className="wallet-btn-container animate-fade-in-up stagger-2 mt-6">
+        <div className="wallet-btn-container mt-6">
           <button className="add-to-wallet press">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
               <path d="M18 4H6C4.9 4 4.01 4.9 4.01 6L4 18C4 19.1 4.9 20 6 20H18C19.1 20 20 19.1 20 18V6C20 4.9 19.1 4 18 4ZM18 18H6V12L12 15L18 12V18ZM18 9L12 12L6 9V6H18V9Z" />

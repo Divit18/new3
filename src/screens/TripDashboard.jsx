@@ -27,7 +27,7 @@ export default function TripDashboard() {
       <main className="page-content dashboard-content">
         
         {/* Toggle / Tabs */}
-        <div className="trip-tabs glass-heavy animate-fade-in-up">
+        <div className="trip-tabs">
           <button 
             className={`trip-tab ${activeTab === 'upcoming' ? 'active' : ''}`}
             onClick={() => setActiveTab('upcoming')}
@@ -43,12 +43,12 @@ export default function TripDashboard() {
         </div>
 
         {activeTab === 'upcoming' && (
-          <div className="tab-content animate-fade-in">
-            <h3 className="section-title mt-6 mb-4 stagger-1">Next Adventure</h3>
+          <div className="tab-content">
+            <h3 className="section-title mt-6 mb-4">Next Adventure</h3>
         
         {/* Main Upcoming Trip */}
         <Card 
-          className="active-trip-card stagger-1 animate-fade-in-up p-0" 
+          className="active-trip-card p-0" 
           interactive
           onClick={() => navigate('digitalTicket', { item: { origin: { code: 'LHR', city: 'London' }, destination: { code: 'JFK', city: 'New York' }, flightNumber: 'VS 003' }, type: 'flight' })}
         >
@@ -103,7 +103,7 @@ export default function TripDashboard() {
 
         {/* Future Trips List */}
         {activeTab === 'upcoming' && (
-          <div className="future-trips-section animate-fade-in stagger-2">
+          <div className="future-trips-section">
             <h3 className="section-title mt-8 mb-4">Later This Year</h3>
             <div className="future-trips-list">
               <Card className="future-trip-card" interactive>
@@ -131,7 +131,7 @@ export default function TripDashboard() {
 
         {/* Empty States for other tabs */}
         {activeTab === 'past' && (
-          <div className="empty-state centered animate-fade-in p-8 text-center mt-12 flex flex-col align-center">
+          <div className="empty-state centered p-8 text-center mt-12 flex flex-col align-center">
             <div className="empty-state-icon-wrapper mb-4">
               <Icon name="home" size={32} color="var(--color-primary)" />
             </div>
@@ -144,8 +144,8 @@ export default function TripDashboard() {
         )}
 
         {activeTab === 'canceled' && (
-          <div className="empty-state centered animate-fade-in p-8 text-center mt-12 flex flex-col align-center">
-            <div className="empty-state-icon-wrapper mb-4" style={{ background: 'var(--bg-tertiary)' }}>
+          <div className="empty-state centered p-8 text-center mt-12 flex flex-col align-center">
+            <div className="empty-state-icon-wrapper mb-4">
               <Icon name="close" size={32} color="var(--text-secondary)" />
             </div>
             <h3 className="mb-2">No canceled bookings</h3>
@@ -155,8 +155,8 @@ export default function TripDashboard() {
 
         {/* Manage Modal / Bottom Sheet */}
         {showManageModal && (
-          <div className="modal-backdrop animate-fade-in" onClick={() => setShowManageModal(false)}>
-            <div className="bottom-sheet animate-slide-up" onClick={e => e.stopPropagation()}>
+          <div className="modal-backdrop" onClick={() => setShowManageModal(false)}>
+            <div className="bottom-sheet" onClick={e => e.stopPropagation()}>
               <div className="sheet-handle" />
               <h3 className="sheet-title">Manage Trip</h3>
               <p className="sheet-subtitle">New York City • Aug 15 - 22</p>

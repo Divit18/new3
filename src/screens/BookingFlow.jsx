@@ -55,12 +55,12 @@ export default function BookingFlow() {
               <div className="spinner" />
             )}
           </div>
-          <h2 className="processing-text mt-4 animate-fade-in">
+          <h2 className="processing-text mt-4">
             {processingState === 0 && 'Securing your booking...'}
             {processingState === 1 && 'Processing payment...'}
             {processingState >= 2 && 'Payment successful!'}
           </h2>
-          <p className="processing-subtext mt-2 animate-fade-in">
+          <p className="processing-subtext mt-2">
             {processingState >= 2 ? 'Generating your digital ticket' : 'Please do not close this screen'}
           </p>
         </div>
@@ -86,7 +86,7 @@ export default function BookingFlow() {
         </div>
 
         {step === 1 && (
-          <div className="step-content animate-fade-in">
+          <div className="step-content">
             <Card className="summary-card">
               <h3>Summary</h3>
               <div className="summary-item mt-4">
@@ -121,7 +121,7 @@ export default function BookingFlow() {
         )}
 
         {step === 2 && (
-          <div className="step-content animate-fade-in-right">
+          <div className="step-content">
             <h3 className="section-title mb-4">Payment Method</h3>
             
             <Card className="payment-card selected mb-3" interactive>
@@ -152,7 +152,7 @@ export default function BookingFlow() {
         )}
 
         {/* Bottom Bar */}
-        <div className="bottom-booking-bar glass-heavy animate-fade-in-up">
+        <div className="bottom-booking-bar">
           <div className="booking-price-info">
             <span className="total-label">Total to pay</span>
             <span className="total-price">{bookingItem.price?.formatted}</span>

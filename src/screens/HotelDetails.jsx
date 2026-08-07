@@ -75,12 +75,11 @@ export default function HotelDetails() {
         </section>
         
         {/* Amenities */}
-        <section className="section mt-8 stagger-3 animate-fade-in-up">
-          <h3 className="section-title">Amenities</h3>
+        <section className="amenities-section stagger-3 animate-fade-in-up">
+          <h3 className="section-title">Most popular facilities</h3>
           <div className="amenities-grid">
             {hotel.amenities.map((amenity, i) => (
               <div key={i} className="amenity-item">
-                {/* Simplified icons mapping based on name for mock purpose */}
                 <div className="amenity-icon-wrap">
                   <Icon 
                     name={
@@ -91,59 +90,86 @@ export default function HotelDetails() {
                       amenity.toLowerCase().includes('restaurant') || amenity.toLowerCase().includes('dining') ? 'dining' : 'check'
                     } 
                     size={20} 
-                    color="var(--color-primary)" 
                   />
                 </div>
                 <span>{amenity}</span>
               </div>
             ))}
           </div>
-          <button className="view-all-btn mt-4">View all amenities</button>
         </section>
 
         {/* Room Selection */}
-        <section className="section mt-8 stagger-4 animate-fade-in-up">
-          <h3 className="section-title">Select a room</h3>
-          
-          <Card className="room-card selected" interactive>
-            <div className="room-img">
-              <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=400&q=80" alt="Room" />
-            </div>
-            <div className="room-info">
-              <div className="room-header">
-                <h4>Deluxe King Room</h4>
-                <div className="radio checked" />
-              </div>
-              <p className="room-specs">1 King Bed • 40m² • City View</p>
-              <ul className="room-features">
-                <li><Icon name="check" size={14} color="var(--color-success)"/> Free breakfast</li>
-                <li><Icon name="check" size={14} color="var(--color-success)"/> Free cancellation</li>
-              </ul>
-              <div className="room-price-row mt-2">
-                <span className="room-price">{hotel.price.formatted} <span>/ night</span></span>
-              </div>
-            </div>
-          </Card>
-          
-          <Card className="room-card mt-3" interactive>
-            <div className="room-img">
-              <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=400&q=80" alt="Room" />
-            </div>
-            <div className="room-info">
-              <div className="room-header">
-                <h4>Ocean View Suite</h4>
-                <div className="radio" />
-              </div>
-              <p className="room-specs">1 King Bed • 65m² • Ocean View</p>
-              <ul className="room-features">
-                <li><Icon name="check" size={14} color="var(--color-success)"/> Free breakfast & dinner</li>
-                <li><Icon name="check" size={14} color="var(--color-success)"/> Balcony</li>
-              </ul>
-              <div className="room-price-row mt-2">
-                <span className="room-price">₹18,500 <span>/ night</span></span>
-              </div>
-            </div>
-          </Card>
+        <section className="rooms-table-container mt-8 stagger-4 animate-fade-in-up">
+          <table className="rooms-table">
+            <thead>
+              <tr>
+                <th className="room-type-col">Room Type</th>
+                <th className="room-features-col">Your Choices</th>
+                <th className="room-price-col">Price & Booking</th>
+              </tr>
+            </thead>
+            <tbody>
+              {/* Room 1 */}
+              <tr>
+                <td className="room-type-col">
+                  <div className="room-type-name">Deluxe King Room</div>
+                  <div className="room-specs">1 extra-large double bed</div>
+                  <div className="room-specs">40m² • City View • Air conditioning</div>
+                </td>
+                <td className="room-features-col">
+                  <ul className="room-features-list">
+                    <li><Icon name="check" size={14} /> Free breakfast</li>
+                    <li><Icon name="check" size={14} /> Free cancellation before 14 May</li>
+                    <li><Icon name="check" size={14} /> No prepayment needed - pay at the property</li>
+                  </ul>
+                </td>
+                <td className="room-price-col">
+                  <div className="room-price">{hotel.price.formatted}</div>
+                  <div className="price-sub">Includes taxes and charges</div>
+                  <div className="price-sub mt-1">7 nights, 2 adults</div>
+                  <select className="border border-gray-300 rounded p-1 mt-2 text-sm w-full">
+                    <option>1 room ({hotel.price.formatted})</option>
+                    <option>2 rooms (₹{parseInt(hotel.price.amount) * 2})</option>
+                  </select>
+                  <button 
+                    className="book-room-btn"
+                    onClick={() => navigate('bookingFlow', { item: hotel, type: 'hotel' })}
+                  >
+                    I'll reserve
+                  </button>
+                </td>
+              </tr>
+              {/* Room 2 */}
+              <tr>
+                <td className="room-type-col">
+                  <div className="room-type-name">Ocean View Suite</div>
+                  <div className="room-specs">1 extra-large double bed & 1 sofa bed</div>
+                  <div className="room-specs">65m² • Ocean View • Balcony</div>
+                </td>
+                <td className="room-features-col">
+                  <ul className="room-features-list">
+                    <li><Icon name="check" size={14} /> Breakfast included</li>
+                    <li><Icon name="check" size={14} /> Non-refundable</li>
+                  </ul>
+                </td>
+                <td className="room-price-col">
+                  <div className="room-price">₹18,500</div>
+                  <div className="price-sub">Includes taxes and charges</div>
+                  <div className="price-sub mt-1">7 nights, 2 adults</div>
+                  <select className="border border-gray-300 rounded p-1 mt-2 text-sm w-full">
+                    <option>1 room (₹18,500)</option>
+                    <option>2 rooms (₹37,000)</option>
+                  </select>
+                  <button 
+                    className="book-room-btn"
+                    onClick={() => navigate('bookingFlow', { item: hotel, type: 'hotel' })}
+                  >
+                    I'll reserve
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </section>
         
         {/* Bottom Booking Bar */}

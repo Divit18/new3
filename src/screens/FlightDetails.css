@@ -1,113 +1,76 @@
 /* ============================================================
-   Flight Details Screen Styles
+   Flight Details Screen Styles (Enterprise)
    ============================================================ */
 
 .flight-details {
-  background: var(--bg-secondary);
+  background: #f5f5f5;
   position: relative;
-}
-
-.details-header-bg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 240px;
-  background: linear-gradient(135deg, #0B57D0, #4285F4);
-  z-index: 0;
+  min-height: 100vh;
 }
 
 .details-content {
   position: relative;
   z-index: 1;
-  padding-top: var(--space-4);
-  padding-bottom: calc(100px + env(safe-area-inset-bottom)); /* Space for bottom bar */
+  padding: 16px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding-bottom: 100px;
 }
 
 /* ── Ticket Card ────────────────────────────────────── */
-.ticket-card {
-  background: var(--bg-primary);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-card);
-  overflow: hidden;
+.enterprise-ticket {
+  background: white;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 24px;
 }
 
 .ticket-top {
-  padding: var(--space-5);
+  padding: 16px;
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  background: #f9f9f9;
 }
 
 .ticket-airline {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: 12px;
 }
 
 .ticket-airline .airline-logo {
-  font-size: 24px;
+  width: 48px;
+  height: 48px;
 }
 
 .ticket-airline .airline-name {
-  font-size: var(--font-callout);
-  font-weight: 700;
-  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: 800;
+  color: #333;
 }
 
 .ticket-airline .flight-number {
-  font-size: var(--font-caption);
-  color: var(--text-secondary);
-  font-weight: 500;
+  font-size: 13px;
+  color: #666;
+  font-weight: 600;
   margin-top: 2px;
 }
 
 .ticket-class {
-  font-size: var(--font-caption);
-  font-weight: 600;
-  color: var(--color-primary);
-  background: var(--color-primary-subtle);
+  font-size: 12px;
+  font-weight: 700;
+  color: #003580;
+  background: rgba(0, 53, 128, 0.1);
   padding: 4px 8px;
-  border-radius: var(--radius-sm);
-}
-
-/* ── Ticket Divider with Notches ────────────────────── */
-.ticket-divider {
-  display: flex;
-  align-items: center;
-  position: relative;
-  height: 20px;
-}
-
-.notch {
-  width: 20px;
-  height: 20px;
-  background: var(--bg-secondary); /* matches page bg */
-  border-radius: 50%;
-  position: absolute;
-  z-index: 2;
-}
-
-.notch.left {
-  left: -10px;
-  box-shadow: inset -1px 0 0 rgba(0,0,0,0.05);
-}
-
-.notch.right {
-  right: -10px;
-  box-shadow: inset 1px 0 0 rgba(0,0,0,0.05);
-}
-
-.dash-line {
-  flex: 1;
-  height: 1px;
-  border-top: 2px dashed var(--border-secondary);
-  margin: 0 var(--space-4);
+  border-radius: 2px;
 }
 
 /* ── Ticket Middle (Route) ──────────────────────────── */
 .ticket-middle {
-  padding: var(--space-5);
+  padding: 24px 16px;
 }
 
 .ticket-route {
@@ -127,22 +90,21 @@
 }
 
 .route-time {
-  font-size: var(--font-title-1);
+  font-size: 24px;
   font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
+  color: #333;
 }
 
 .route-city {
-  font-size: var(--font-subhead);
-  font-weight: 600;
-  color: var(--text-secondary);
+  font-size: 16px;
+  font-weight: 700;
+  color: #0071c2;
   margin-top: 4px;
 }
 
 .route-date {
-  font-size: var(--font-caption);
-  color: var(--text-tertiary);
+  font-size: 13px;
+  color: #666;
   margin-top: 2px;
 }
 
@@ -152,86 +114,103 @@
   flex-direction: column;
   align-items: center;
   position: relative;
-  padding: 0 var(--space-4);
+  padding: 0 16px;
 }
 
-.path-icon {
-  margin-bottom: var(--space-2);
+.path-line-container {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.path-line {
+  flex: 1;
+  height: 2px;
+  background: #ccc;
 }
 
 .path-duration {
-  font-size: var(--font-caption);
+  font-size: 13px;
   font-weight: 600;
-  color: var(--text-secondary);
+  color: #666;
 }
 
 /* ── Ticket Bottom ──────────────────────────────────── */
 .ticket-bottom {
-  background: var(--bg-tertiary);
-  padding: var(--space-4) var(--space-5);
+  background: #f0f4f7;
+  padding: 16px;
   display: flex;
   justify-content: space-between;
-  border-top: 1px solid var(--border-secondary);
+  border-top: 1px dashed var(--border-color);
 }
 
 .ticket-info-item {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
 }
 
 .info-label {
-  font-size: var(--font-tiny);
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-tertiary);
+  color: #666;
 }
 
 .info-val {
-  font-size: var(--font-subhead);
-  font-weight: 700;
-  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 800;
+  color: #333;
 }
 
 /* ── Upgrades ───────────────────────────────────────── */
+.section-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #333;
+  margin-bottom: 12px;
+}
+
 .upgrade-options {
   display: flex;
-  gap: var(--space-3);
-  overflow-x: auto;
-  padding-bottom: var(--space-2);
+  gap: 16px;
 }
 
 .upgrade-card {
-  flex: 0 0 200px;
+  flex: 1;
   display: flex;
   flex-direction: column;
-  border: 2px solid transparent;
-  transition: all var(--duration-fast) ease;
+  border: 1px solid var(--border-color);
+  background: white;
+  border-radius: 4px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 .upgrade-card.selected {
-  border-color: var(--color-primary);
-  background: var(--color-primary-subtle);
+  border-color: #0071c2;
+  background: #f0f7fb;
 }
 
 .upgrade-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: var(--space-3);
+  margin-bottom: 12px;
 }
 
 .radio {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
-  border: 2px solid var(--border-secondary);
+  border: 2px solid #ccc;
   position: relative;
 }
 
 .radio.checked {
-  border-color: var(--color-primary);
+  border-color: #0071c2;
 }
 
 .radio.checked::after {
@@ -240,45 +219,54 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 10px;
-  height: 10px;
-  background: var(--color-primary);
+  width: 8px;
+  height: 8px;
+  background: #0071c2;
   border-radius: 50%;
 }
 
 .upgrade-card h4 {
-  font-size: var(--font-callout);
-  font-weight: 700;
-  margin-bottom: 4px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #333;
+  margin-bottom: 8px;
 }
 
 .upgrade-card p {
-  font-size: var(--font-caption);
-  color: var(--text-secondary);
-  line-height: var(--line-height-tight);
+  font-size: 13px;
+  color: #666;
+  line-height: 1.4;
   flex: 1;
 }
 
 .upgrade-price {
-  font-size: var(--font-subhead);
-  font-weight: 700;
-  margin-top: var(--space-3);
-  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 800;
+  margin-top: 16px;
+  color: #333;
 }
 
 /* ── Policies ───────────────────────────────────────── */
+.policy-card {
+  background: white;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 16px;
+}
+
 .policy-list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: 12px;
 }
 
 .policy-list li {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  font-size: var(--font-subhead);
-  color: var(--text-primary);
+  gap: 12px;
+  font-size: 14px;
+  color: #333;
+  font-weight: 500;
 }
 
 /* ── Bottom Booking Bar ─────────────────────────────── */
@@ -287,12 +275,14 @@
   bottom: 0;
   left: 0;
   right: 0;
-  padding: var(--space-4) var(--space-5) env(safe-area-inset-bottom);
+  background: white;
+  padding: 16px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-top: 1px solid var(--border-secondary);
-  z-index: var(--z-sticky);
+  border-top: 1px solid var(--border-color);
+  z-index: 100;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
 }
 
 .booking-price-info {
@@ -301,14 +291,12 @@
 }
 
 .total-label {
-  font-size: var(--font-caption);
-  font-weight: 600;
-  color: var(--text-secondary);
+  font-size: 12px;
+  color: #666;
 }
 
 .total-price {
-  font-size: var(--font-title-3);
+  font-size: 24px;
   font-weight: 800;
-  color: var(--text-primary);
-  letter-spacing: -0.02em;
+  color: #333;
 }

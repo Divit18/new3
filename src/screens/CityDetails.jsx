@@ -53,16 +53,7 @@ export default function CityDetails() {
         </div>
         <div className="cd-hero-content">
           <p className="cd-hero-country">{country}</p>
-          <MaskedHeading
-            text={city}
-            mediaType="image"
-            src={image}
-            fillScale={1.1}
-            parallax={15}
-            reveal="rise"
-            trigger="mount"
-            className="cd-hero-title"
-          />
+          <h1 className="cd-hero-title">{city}</h1>
           <p className="cd-hero-tagline cd-reveal">{tagline}</p>
         </div>
       </section>

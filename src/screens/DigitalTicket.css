@@ -1,15 +1,15 @@
 /* ============================================================
-   Digital Ticket Styles
+   Digital Ticket Styles (Enterprise)
    ============================================================ */
 
 .digital-ticket {
-  background: var(--bg-secondary);
+  background: #f5f5f5;
   position: relative;
   transition: filter var(--duration-slow) ease;
+  min-height: 100vh;
 }
 
 .digital-ticket.max-brightness {
-  /* A simulated effect since we can't actually control device brightness */
   filter: brightness(1.1); 
 }
 
@@ -18,37 +18,42 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 300px;
-  background: linear-gradient(135deg, #0B57D0, #4285F4);
+  height: 60px;
+  background: #003580;
   z-index: 0;
 }
 
 .ticket-content {
   position: relative;
   z-index: 1;
-  padding-top: var(--space-4);
+  padding: 16px;
+  max-width: 600px;
+  margin: 0 auto;
 }
 
 /* ── Boarding Pass Card ─────────────────────────────── */
 .boarding-pass {
-  background: var(--bg-primary);
-  border-radius: var(--radius-2xl);
-  box-shadow: var(--shadow-lg);
+  background: white;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
   overflow: hidden;
 }
 
 /* Header */
 .bp-header {
-  padding: var(--space-5);
+  padding: 16px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  background: #0071c2;
+  color: white;
 }
 
 .bp-airline {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: 12px;
 }
 
 .bp-logo {
@@ -56,26 +61,26 @@
 }
 
 .bp-airline-name {
-  font-size: var(--font-subhead);
+  font-size: 16px;
   font-weight: 700;
-  color: var(--text-primary);
 }
 
 .bp-class {
-  font-size: var(--font-caption);
-  font-weight: 600;
-  color: var(--color-primary);
-  background: var(--color-primary-subtle);
-  padding: 4px 10px;
-  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 700;
+  color: #333;
+  background: #feba02;
+  padding: 4px 12px;
+  border-radius: 2px;
 }
 
 /* Route */
 .bp-route {
-  padding: 0 var(--space-5) var(--space-5);
+  padding: 24px 16px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  border-bottom: 2px dashed var(--border-color);
 }
 
 .bp-point {
@@ -89,62 +94,34 @@
 }
 
 .bp-code {
-  font-size: 40px;
+  font-size: 36px;
   font-weight: 800;
-  letter-spacing: -0.03em;
-  color: var(--text-primary);
+  color: #333;
   line-height: 1;
 }
 
 .bp-city {
-  font-size: var(--font-subhead);
-  font-weight: 500;
-  color: var(--text-secondary);
-  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #666;
+  margin-top: 4px;
 }
 
 .bp-plane {
-  padding: 0 var(--space-4);
+  padding: 0 16px;
+  color: #0071c2;
 }
 
 /* Divider */
 .bp-divider {
-  display: flex;
-  align-items: center;
-  position: relative;
-  height: 24px;
-}
-
-.bp-notch {
-  width: 24px;
-  height: 24px;
-  background: var(--bg-secondary);
-  border-radius: 50%;
-  position: absolute;
-  z-index: 2;
-}
-
-.bp-notch.left {
-  left: -12px;
-  box-shadow: inset -1px 0 0 rgba(0,0,0,0.05);
-}
-
-.bp-notch.right {
-  right: -12px;
-  box-shadow: inset 1px 0 0 rgba(0,0,0,0.05);
-}
-
-.bp-dash {
-  flex: 1;
-  height: 1px;
-  border-top: 2px dashed var(--border-secondary);
-  margin: 0 var(--space-5);
+  display: none;
 }
 
 /* Details */
 .bp-details {
-  padding: var(--space-5);
-  background: var(--bg-primary); /* Sometimes slightly tinted */
+  padding: 24px 16px;
+  background: white;
+  border-bottom: 1px solid var(--border-color);
 }
 
 .bp-row {
@@ -152,34 +129,37 @@
   justify-content: space-between;
 }
 
+.bp-row.mt-4 {
+  margin-top: 16px;
+}
+
 .bp-col {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
   flex: 1;
 }
 
 .bp-label {
-  font-size: var(--font-tiny);
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-tertiary);
+  color: #666;
 }
 
 .bp-val {
-  font-size: var(--font-subhead);
-  font-weight: 700;
-  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 800;
+  color: #333;
 }
 
 /* Barcode */
 .bp-barcode {
-  padding: var(--space-5) var(--space-6) var(--space-6);
+  padding: 24px 16px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: var(--bg-primary);
+  background: white;
 }
 
 .barcode-img {
@@ -187,34 +167,33 @@
   max-width: 280px;
   height: 80px;
   object-fit: fill;
-  filter: grayscale(100%) contrast(200%);
-  opacity: 0.8;
 }
 
 .bp-ticket-number {
-  margin-top: var(--space-3);
+  margin-top: 12px;
   font-family: monospace;
-  font-size: var(--font-callout);
-  letter-spacing: 0.1em;
-  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 700;
+  color: #333;
 }
 
 /* Wallet Button */
 .wallet-btn-container {
   display: flex;
   justify-content: center;
+  margin-top: 24px;
 }
 
 .add-to-wallet {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: 8px;
   background: black;
   color: white;
-  padding: 14px 24px;
-  border-radius: var(--radius-full);
-  font-size: var(--font-subhead);
-  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
   border: none;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  cursor: pointer;
 }

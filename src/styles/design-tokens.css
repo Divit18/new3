@@ -4,32 +4,32 @@
    ============================================================ */
 
 :root {
-  /* ── Color Palette (Stark & Vibrant iOS Style) ─────────────────────────────────── */
-  --color-primary:        #007AFF; /* iOS Blue */
-  --color-primary-light:  #3293FF;
-  --color-primary-dark:   #0056B3;
-  --color-primary-subtle: rgba(0, 122, 255, 0.08);
-  --color-primary-hover:  rgba(0, 122, 255, 0.12);
+  /* ── Color Palette (Enterprise Navy & Gold) ─────────────────────────────────── */
+  --color-primary:        #003580; /* Booking Navy */
+  --color-primary-light:  #004CB8;
+  --color-primary-dark:   #00224F;
+  --color-primary-subtle: rgba(0, 53, 128, 0.08);
+  --color-primary-hover:  rgba(0, 53, 128, 0.12);
 
-  --color-secondary:       #34C759; /* iOS Green */
-  --color-secondary-light: #5DD57A;
-  --color-secondary-dark:  #248A3D;
-  --color-secondary-subtle: rgba(52, 199, 89, 0.08);
+  --color-secondary:       #F5A623; /* Trustworthy Gold/Yellow */
+  --color-secondary-light: #F7B74D;
+  --color-secondary-dark:  #F39C12;
+  --color-secondary-subtle: rgba(245, 166, 35, 0.15);
 
-  --color-accent:        #FF3B30; /* iOS Red */
-  --color-accent-light:  #FF6961;
-  --color-accent-dark:   #B32922;
-  --color-accent-subtle: rgba(255, 59, 48, 0.08);
+  --color-accent:        #E12D2D; /* Urgency Red */
+  --color-accent-light:  #EF5350;
+  --color-accent-dark:   #C62828;
+  --color-accent-subtle: rgba(225, 45, 45, 0.08);
 
-  --color-danger:        #FF3B30;
-  --color-danger-light:  #FF6961;
-  --color-danger-subtle: rgba(255, 59, 48, 0.08);
+  --color-danger:        #E12D2D;
+  --color-danger-light:  #EF5350;
+  --color-danger-subtle: rgba(225, 45, 45, 0.08);
 
   --color-warning:       #FF9500;
   --color-warning-subtle: rgba(255, 149, 0, 0.08);
 
-  --color-success:       #34C759;
-  --color-success-subtle: rgba(52, 199, 89, 0.08);
+  --color-success:       #008009; /* Deep Trust Green */
+  --color-success-subtle: rgba(0, 128, 9, 0.08);
 
   /* ── Semantic Colors (Light Mode) ──────────────────── */
   --bg-primary:     #FFFFFF; /* Stark white */
@@ -131,23 +131,22 @@
   /* ── Shadows & Elevation ───────────────────────────── */
   --shadow-xs:
     0 1px 2px rgba(0, 0, 0, 0.03);
-  /* ── Shadows (Physical & Deep) ─────────────────── */
-  /* Ultra-diffused, layered physical shadows */
-  --shadow-sm:      0 2px 8px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
-  --shadow-md:      0 8px 24px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.04);
-  --shadow-lg:      0 24px 48px rgba(0, 0, 0, 0.08), 0 12px 24px rgba(0, 0, 0, 0.04);
-  --shadow-xl:      0 40px 80px rgba(0, 0, 0, 0.12), 0 20px 40px rgba(0, 0, 0, 0.06);
+  /* ── Shadows (Structural & Professional) ─────────────────── */
+  --shadow-sm:      0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md:      0 4px 6px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+  --shadow-lg:      0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+  --shadow-xl:      0 20px 25px rgba(0, 0, 0, 0.1), 0 10px 10px rgba(0, 0, 0, 0.04);
   --shadow-card:
-    0 4px 20px rgba(0, 0, 0, 0.04),
-    0 1px 3px rgba(0, 0, 0, 0.02);
+    0 2px 8px rgba(0, 0, 0, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.04);
   --shadow-card-hover:
-    0 12px 40px rgba(0, 0, 0, 0.08),
-    0 4px 12px rgba(0, 0, 0, 0.04);
+    0 8px 16px rgba(0, 0, 0, 0.1),
+    0 4px 8px rgba(0, 0, 0, 0.06);
   --shadow-float:
-    0 20px 50px rgba(0, 0, 0, 0.12),
-    0 8px 20px rgba(0, 0, 0, 0.06);
+    0 12px 24px rgba(0, 0, 0, 0.12),
+    0 8px 16px rgba(0, 0, 0, 0.08);
   --shadow-glow:
-    0 0 32px rgba(0, 122, 255, 0.15);
+    0 0 32px rgba(0, 53, 128, 0.15);
 
   /* ── Glass / Frosted Effects ───────────────────────── */
   /* ── Glassmorphism ─────────────────────────────── */

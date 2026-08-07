@@ -54,7 +54,7 @@ export default function AITravelPlanner() {
       <main className="planner-content">
         <div className="chat-messages">
           {messages.map((msg, index) => (
-            <div key={msg.id} className={`message-wrapper ${msg.type} stagger-${(index % 3) + 1} animate-fade-in-up`}>
+            <div key={msg.id} className={`message-wrapper ${msg.type}`}>
               {msg.type === 'ai' && (
                 <div className="ai-avatar">
                   <Icon name="stars" size={16} color="white" />
@@ -77,7 +77,7 @@ export default function AITravelPlanner() {
           ))}
           
           {isTyping && (
-            <div className="message-wrapper ai animate-fade-in">
+            <div className="message-wrapper ai">
               <div className="ai-avatar">
                 <Icon name="stars" size={16} color="white" />
               </div>
@@ -93,7 +93,7 @@ export default function AITravelPlanner() {
         </div>
       </main>
       
-      <div className="chat-input-area glass-heavy">
+      <div className="chat-input-area">
         <div className="suggestions-scroll hide-scrollbar">
           <button className="suggestion-chip" onClick={() => handleSend('Romantic getaway')}>Romantic getaway</button>
           <button className="suggestion-chip" onClick={() => handleSend('Weekend in Europe')}>Weekend in Europe</button>

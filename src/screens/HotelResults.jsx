@@ -54,9 +54,9 @@ export default function HotelResults() {
           {loading ? (
             // Skeleton State
             Array.from({ length: 3 }).map((_, idx) => (
-              <Card key={idx} className="hotel-result-card p-0 animate-fade-in">
-                <div className="hotel-card-img-wrap" style={{ position: 'relative', height: '220px' }}>
-                  <Skeleton width="100%" height="100%" type="rect" style={{ borderBottomLeftRadius: 0, borderBottomRightRadius: 0 }} />
+              <div key={idx} className="enterprise-hotel-card animate-fade-in">
+                <div className="hotel-card-img-wrap" style={{ position: 'relative', height: '200px' }}>
+                  <Skeleton width="100%" height="100%" type="rect" />
                 </div>
                 <div className="hotel-card-body p-4">
                   <div className="hotel-card-header mb-2 flex justify-between">
@@ -70,7 +70,7 @@ export default function HotelResults() {
                   </div>
                   <Skeleton width="30%" height={16} />
                 </div>
-              </Card>
+              </div>
             ))
           ) : (
             actualHotels.length === 0 ? (
@@ -86,21 +86,19 @@ export default function HotelResults() {
               </div>
             ) : (
             actualHotels.map((hotel, index) => (
-              <Card 
+              <div 
                 key={hotel.id} 
-                className={`hotel-result-card p-0 stagger-${(index % 5) + 1} animate-fade-in-up`}
-                interactive
+                className={`enterprise-hotel-card stagger-${(index % 5) + 1} animate-fade-in-up`}
                 onClick={() => navigate('hotelDetails', { hotelId: hotel.id })}
               >
                 <div className="hotel-card-img-wrap">
                   <img src={hotel.images[0]} alt={hotel.name} />
                   <button className="heart-btn press" onClick={(e) => { e.stopPropagation(); }}>
-                    <Icon name="heart" size={20} color="white" />
+                    <Icon name="heart" size={16} color="var(--text-secondary)" />
                   </button>
                   <div className="hotel-rating-badge">
-                    <Icon name="star" size={14} color="#F59E0B" fill="#F59E0B" />
                     <span>{hotel.rating}</span>
-                    <span className="reviews">({hotel.reviews})</span>
+                    <span className="reviews">({hotel.reviews} reviews)</span>
                   </div>
                 </div>
                 
@@ -116,7 +114,7 @@ export default function HotelResults() {
                   <p className="hotel-location">{hotel.location}</p>
                   
                   {hotel.amenities && (
-                    <div className="hotel-amenities mt-2">
+                    <div className="hotel-amenities">
                       {hotel.amenities.slice(0, 3).map((amenity, i) => (
                         <span key={i} className="amenity-tag">{amenity}</span>
                       ))}
@@ -126,11 +124,11 @@ export default function HotelResults() {
                     </div>
                   )}
                   
-                  <div className="hotel-total-price mt-3">
+                  <div className="hotel-total-price">
                     Total {hotel.price.formatted} for 7 nights
                   </div>
                 </div>
-              </Card>
+              </div>
             ))
             )
           )}

@@ -55,9 +55,9 @@ export default function FlightResults() {
           {loading ? (
             // Skeleton State
             Array.from({ length: 4 }).map((_, idx) => (
-              <Card key={idx} className="flight-result-card animate-fade-in">
-                <div className="flight-card-header mb-4">
-                  <div className="airline-info flex align-center gap-3">
+              <div key={idx} className="enterprise-flight-card animate-fade-in">
+                <div className="flight-card-header">
+                  <div className="airline-info">
                     <Skeleton type="avatar" width={32} height={32} />
                     <Skeleton width={100} height={16} />
                   </div>
@@ -68,7 +68,7 @@ export default function FlightResults() {
                     <Skeleton width={60} height={20} className="mb-1" />
                     <Skeleton width={40} height={14} />
                   </div>
-                  <div className="flight-duration-block" style={{ flex: 1, padding: '0 20px' }}>
+                  <div className="flight-duration-block">
                     <Skeleton width="100%" height={2} />
                   </div>
                   <div className="time-block text-right">
@@ -76,7 +76,7 @@ export default function FlightResults() {
                     <Skeleton width={40} height={14} className="ml-auto" />
                   </div>
                 </div>
-              </Card>
+              </div>
             ))
           ) : (
             displayFlights.length === 0 ? (
@@ -93,16 +93,15 @@ export default function FlightResults() {
             ) : (
             // Actual Data State
             displayFlights.map((flight, index) => (
-              <Card 
+              <div 
                 key={flight.id} 
-                className={`flight-result-card stagger-${(index % 5) + 1} animate-fade-in-up`}
-                interactive
+                className={`enterprise-flight-card stagger-${(index % 5) + 1} animate-fade-in-up`}
                 onClick={() => navigate('flightDetails', { flightId: flight.id })}
               >
                 <div className="flight-card-header">
                   <div className="airline-info">
                     <div className="airline-logo-mini">
-                      <img src={flight.airline.logo} alt={flight.airline.name} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+                      <img src={flight.airline.logo} alt={flight.airline.name} />
                     </div>
                     <span className="airline-name-mini">{flight.airline.name}</span>
                   </div>
@@ -118,12 +117,9 @@ export default function FlightResults() {
                   <div className="flight-duration-block">
                     <div className="duration-val">{flight.duration}</div>
                     <div className="duration-line">
-                      <div className="dot" />
-                      <div className="line" />
-                      <div className="dot" />
-                      <Icon name="plane" size={16} color="var(--color-primary)" className="plane-icon" />
+                      <Icon name="plane" size={16} color="var(--text-tertiary)" className="plane-icon" />
                     </div>
-                    <div className="stops-val">
+                    <div className={`stops-val ${flight.stops === 0 ? 'direct' : ''}`}>
                       {flight.stops === 0 ? 'Direct' : `${flight.stops} Stop${flight.stops > 1 ? 's' : ''}`}
                     </div>
                   </div>
@@ -141,7 +137,7 @@ export default function FlightResults() {
                     ))}
                   </div>
                 )}
-              </Card>
+              </div>
             ))
             )
           )}

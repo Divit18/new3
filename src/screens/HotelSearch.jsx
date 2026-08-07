@@ -31,48 +31,59 @@ export default function HotelSearch() {
       
       <main className="page-content hotel-search-content">
         {/* Search Card */}
-        <Card className="hotel-search-card stagger-1 animate-fade-in-up">
-          <div className="search-field">
-            <Icon name="search" size={20} color="var(--color-primary)" />
-            <div className="field-content">
-              <label>Where to?</label>
-              <input type="text" value={destination} onChange={(e) => setDestination(e.target.value)} />
+        <div className="enterprise-search-form mt-4">
+          <div className="enterprise-search-grid">
+            <div className="enterprise-input-group">
+              <div className="enterprise-input active-input" tabIndex={0}>
+                <label>Where to?</label>
+                <div className="airport-display">
+                  <Icon name="search" size={18} color="var(--color-primary)" />
+                  <input 
+                    type="text" 
+                    value={destination} 
+                    onChange={(e) => setDestination(e.target.value)} 
+                    className="enterprise-text-input"
+                    style={{ border: 'none', outline: 'none', background: 'transparent', fontSize: 'var(--font-title-3)', fontWeight: '700', color: 'var(--text-primary)', width: '100%' }}
+                  />
+                </div>
+              </div>
+            </div>
+            
+            <div className="enterprise-input-group">
+              <div className="enterprise-input" tabIndex={0}>
+                <label>Dates</label>
+                <div className="date-display">
+                  <Icon name="calendar" size={18} color="var(--color-primary)" />
+                  <span>{dates}</span>
+                </div>
+              </div>
+            </div>
+            
+            <div className="enterprise-input-group">
+              <div className="enterprise-input" tabIndex={0}>
+                <label>Guests & Rooms</label>
+                <div className="date-display">
+                  <Icon name="users" size={18} color="var(--color-primary)" />
+                  <span>{guests}</span>
+                </div>
+              </div>
             </div>
           </div>
           
-          <div className="divider" />
-          
-          <div className="search-field">
-            <Icon name="calendar" size={20} color="var(--color-primary)" />
-            <div className="field-content">
-              <label>Dates</label>
-              <div className="field-value">{dates}</div>
-            </div>
-          </div>
-          
-          <div className="divider" />
-          
-          <div className="search-field">
-            <Icon name="users" size={20} color="var(--color-primary)" />
-            <div className="field-content">
-              <label>Guests & Rooms</label>
-              <div className="field-value">{guests}</div>
-            </div>
-          </div>
-          
-          <div className="mt-4">
-            <Button fullWidth size="lg" loading={searching} onClick={handleSearch}>
-              Search Hotels
-            </Button>
-          </div>
-        </Card>
+          <button 
+            className="enterprise-btn-primary mt-6"
+            onClick={handleSearch}
+          >
+            {searching ? 'Searching...' : 'Search Hotels'}
+          </button>
+        </div>
 
-        {/* Popular Destinations */}
-        <section className="section mt-8 stagger-2 animate-fade-in-up">
+        {/* Popular Destinations (Enterprise Grid) */}
+        <section className="section mt-8">
           <div className="section-header">
             <h3 className="section-title">Trending Destinations</h3>
           </div>
-          <div className="destinations-scroll">
+          <div className="enterprise-grid">
             {[
               { city: 'Bali', country: 'Indonesia', img: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=400&q=80' },
               { city: 'Paris', country: 'France', img: 'https://images.unsplash.com/photo-1502602881469-675842880c51?auto=format&fit=crop&w=400&q=80' },
@@ -81,22 +92,20 @@ export default function HotelSearch() {
             ].map((dest, i) => (
               <div 
                 key={i} 
-                className="dest-card card-lift" 
+                className="enterprise-card"
                 onClick={() => setDestination(dest.city)}
-                tabIndex={0}
-                role="button"
-                aria-label={`Select ${dest.city} as destination`}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    setDestination(dest.city);
-                  }
-                }}
               >
-                <img src={dest.img} alt={dest.city} />
-                <div className="dest-overlay">
-                  <h4>{dest.city}</h4>
-                  <p>{dest.country}</p>
+                <div className="enterprise-card-img">
+                  <img src={dest.img} alt={dest.city} />
+                  <div className="enterprise-badge">Popular</div>
+                </div>
+                <div className="enterprise-card-body">
+                  <div className="enterprise-card-title">
+                    <h3>{dest.city}</h3>
+                  </div>
+                  <div className="enterprise-reviews" style={{ marginBottom: 0 }}>
+                    <span className="review-text" style={{ color: 'var(--text-tertiary)' }}>{dest.country}</span>
+                  </div>
                 </div>
               </div>
             ))}
@@ -104,26 +113,35 @@ export default function HotelSearch() {
         </section>
         
         {/* Recommended Hotels */}
-        <section className="section mt-8 stagger-3 animate-fade-in-up">
+        <section className="section mt-8">
           <div className="section-header">
             <h3 className="section-title">Curated for you</h3>
           </div>
-          <div className="curated-hotels-list">
+          <div className="enterprise-grid">
             {HOTELS.slice(0, 2).map((hotel, i) => (
-              <Card key={i} className="curated-hotel-card" interactive onClick={() => navigate('hotelDetails', { hotelId: hotel.id })}>
-                <div className="curated-img">
+              <div 
+                key={i} 
+                className="enterprise-card"
+                onClick={() => navigate('hotelDetails', { hotelId: hotel.id })}
+              >
+                <div className="enterprise-card-img">
                   <img src={hotel.images[0]} alt={hotel.name} />
-                  <div className="curated-rating">
-                    <Icon name="star" size={12} color="#F59E0B" fill="#F59E0B" />
-                    <span>{hotel.rating}</span>
+                  <div className="enterprise-badge urgency">Genius</div>
+                </div>
+                <div className="enterprise-card-body">
+                  <div className="enterprise-card-title">
+                    <h3>{hotel.name}</h3>
+                  </div>
+                  <div className="enterprise-reviews">
+                    <span className="review-score">{hotel.rating}</span>
+                    <span className="review-text">Exceptional</span>
+                  </div>
+                  <div className="enterprise-pricing">
+                    <span className="price-final">{hotel.price.formatted}</span>
+                    <span className="price-info">/ night</span>
                   </div>
                 </div>
-                <div className="curated-info">
-                  <h4>{hotel.name}</h4>
-                  <p className="curated-location">{hotel.location}</p>
-                  <p className="curated-price">{hotel.price.formatted} <span>/ night</span></p>
-                </div>
-              </Card>
+              </div>
             ))}
           </div>
         </section>
